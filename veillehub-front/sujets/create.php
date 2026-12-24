@@ -1,3 +1,23 @@
+ <?php
+    require __DIR__ .'/../../config/database.php';
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $title = $_POST['titre'];
+        $category = $_POST['categorie'];
+        $difficulty  = $_POST['difficulte'];
+        $description = $_POST['description'];
+        $trainer_id = $_POST['formateur_id'];
+        $stmt = $pdo->prepare("INSERT INTO subjects (title,category,difficulty,description,created_at,trainer_id) VALUES (:title,:category,:difficulty,:description,NOW(),:trainer_id);");
+        $stmt->execute([
+        ':title' => $title,
+        ':category' => $category,
+        ':difficulty'=>$difficulty,
+        ':description'=>$description,
+        ':trainer_id'=>$trainer_id  
+        ]);
+        header('Location: index.php?successe=1');
+        exit;
+    };
+?> 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,13 +29,13 @@
 <body>
 <!-- Barre de navigation -->
 <header class="topbar">
-    <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+    <div class="topbar-inner"> 
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -26,7 +46,7 @@
         <h1>Ajouter un sujet</h1>
         <p class="subtitle">Un nouveau sujet de veille pour la classe.</p>
     </div>
-    <a class="btn btn-light" href="../sujets/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../sujets/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
@@ -39,12 +59,12 @@
 
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
+    <form class="form" method="POST" action="" novalidate>
         <div>
             <label for="titre">Titre</label>
             <input type="text" id="titre" name="titre" value="" placeholder="Ex. Docker pour les débutants">
         </div>
-
+title
         <div class="form-row">
             <div>
                 <label for="categorie">Catégorie</label>
@@ -84,7 +104,7 @@
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer</button>
-            <a class="btn btn-light" href="../sujets/index.html">Annuler</a>
+            <a class="btn btn-light" href="index.php">Annuler</a>
         </div>
     </form>
 </section>

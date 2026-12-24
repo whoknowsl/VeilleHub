@@ -8,14 +8,14 @@ USE veillehub;
 CREATE TABLE IF NOT EXISTS learners(
     id INT PRIMARY kEY AUTO_INCREMENT,
     full_name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    class_name VARCHAR(10) NOT NULLt
+    email VARCHAR(150) NOT NULL UNIQUE,
+    class_name VARCHAR(10) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS  trainers (
     id INT PRIMARY KEY AUTO_INCREMENT,
     full_name VARCHAR(100) NOT NULL,
-    email VARCHAR(150) NOT NULL
+    email VARCHAR(150) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS  subjects (
@@ -26,8 +26,8 @@ CREATE TABLE IF NOT EXISTS  subjects (
     description TEXT,
     created_at DATETIME,
     trainer_id INT NOT NULL,
-    FOREIGN KEY (trainer_id) REFERENCES trainers(id) ON DELETE CASCADE
-)
+    FOREIGN KEY (trainer_id) REFERENCES trainers(id) ON DELETE RESTRICT
+);
 
 CREATE TABLE IF NOT EXISTS  presentations (
     id  INT PRIMARY KEY AUTO_INCREMENT,
@@ -37,5 +37,5 @@ CREATE TABLE IF NOT EXISTS  presentations (
     grade  DECIMAL(10,2) NOT NULL,
     feedback TEXT,
     FOREIGN KEY (learner_id) REFERENCES learners(id) ON DELETE CASCADE,
-    FOREIGN KEY (subject_id) REFERENCES  subjects(id) ON DELETE CASCADE
-)
+    FOREIGN KEY (subject_id) REFERENCES  subjects(id) ON DELETE RESTRICT
+);

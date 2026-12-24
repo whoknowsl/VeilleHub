@@ -1,8 +1,12 @@
 <?php
-require _DIR_ . '/cnfig/database.php';
-$nbLecteurs = $pdo->query('SELECT * FROM learners')->fetchAll();
-?>
+require __DIR__ . '/../config/database.php';
 
+$nbLearners = $pdo->query('SELECT COUNT(*) FROM learners')->fetchColumn();
+$nbSujet = $pdo->query('SELECT COUNT(*) FROM subjects')->fetchColumn();
+$nbPresentation = $pdo->query('SELECT COUNT(*) FROM presentations')->fetchColumn();
+$nbAvgGrade = $pdo->query('SELECT AVG(grade) FROM presentations')->fetchColumn();
+$noteMoyeenParSujet = $pdo ->query('SELECT s.title , ROUND(AVG(p.grade),1) AS avg_grade FROM subjects AS s JOIN presentations AS p ON p.subject_id = s.id GROUP BY s.title ORDER BY avg_grade DESC LIMIT 3;')->fetchColumn();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,34 +40,35 @@ $nbLecteurs = $pdo->query('SELECT * FROM learners')->fetchAll();
 <!-- Chiffres clés -->
 <section class="kpis">
     <div class="kpi">
-        <div class="kpi-value">18</div>
+        <div class="kpi-value"><?=  $nbLearners ?></div>
         <div class="kpi-label">Apprenants</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">12</div>
+        <div class="kpi-value"><?=  $nbSujet ?></div>
         <div class="kpi-label">Sujets de veille</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">25</div>
+        <div class="kpi-value"><?= $nbPresentation?></div>
         <div class="kpi-label">Présentations</div>
     </div>htmlspecialchars
     <div class="kpi">
-        <div class="kpi-value">14.3</div>
+        <div class="kpi-value"><?=number_format($nbAvgGrade,2)?></div>
         <div class="kpi-label">Note moyenne / 20</div>
     </div>
 </section>
 
 <!-- Statistiques détaillées -->
 <div class="grid-2">
+     
     <section class="card">
         <h2>Note moyenne par sujet</h2>
+       
         <ul class="list">
             <li><span>Docker pour les débutants</span><strong>16.5</strong></li>
             <li><span>Les jointures SQL</span><strong>15.0</strong></li>
             <li><span>Git : les branches</span><strong>13.8</strong></li>
         </ul>
     </section>
-
     <section class="card">
         <h2>Top 3 des apprenants</h2>
         <ul class="list">
