@@ -1,3 +1,24 @@
+<?php
+    require __DIR__ . "/../../config/database.php";
+     $id = $_GET['id'];
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $full_name = $_POST['nom']. $_POST['prenom'];
+        $email = $_POST['email'];
+        $class_name = $_POST['classe'];
+        $learner_info = $pdo->prepare('UPDATE learners SET full_name = :full_name,email = :email,class_name=:class_name WHERE id = :id');
+        $learner_info->execute([
+            ':full_name'=>$full_name,
+            ':email'=>$email,
+            ':class_name'=>$class_name,
+            ':id'=>$id
+        ]);
+        header("Location: index.php?success=1");
+        exit;
+    };
+    $learner_infos = $pdo->prepare("SELECT * FROM learners WHERE id = :id");
+    $learner_infos->execute([':id'=>$id]);
+    $l  = $learner_infos->fetch();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -37,27 +58,27 @@
         <div class="form-row">
             <div>
                 <label for="nom">Nom</label>
-                <input type="text" id="nom" name="nom" value="Idrissi">
+                <input type="text" id="nom" name="nom" value="<?=$l['full_name']?>">
             </div>
             <div>
                 <label for="prenom">Prénom</label>
-                <input type="text" id="prenom" name="prenom" value="Salma">
+                <input type="text" id="prenom" name="prenom" value="<?=$l['full_name']?>">
             </div>
         </div>
 
         <div>
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="salma.idrissi@example.com">
+            <input type="email" id="email" name="email" value="<?=$l['email']?>">
         </div>
 
         <div>
             <label for="classe">Classe</label>
-            <input type="text" id="classe" name="classe" value="A1">
+            <input type="text" id="classe" name="classe" value="<?=$l['class_name']?>">
         </div>
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer les modifications</button>
-            <a class="btn btn-light" href="../apprenants/index.html">Annuler</a>
+            <a class="btn btn-light" href="../apprenants/index.php">Annuler</a>
         </div>
     </form>
 </section>

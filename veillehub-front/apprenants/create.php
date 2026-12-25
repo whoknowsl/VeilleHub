@@ -1,3 +1,19 @@
+<?php
+    require __DIR__ . " /../../config/database.php";
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $full_name = $_POST['nom'] . $_POST['prenom'];
+        $email = $_POST['email'];
+        $class_name = $_POST['classe'];
+        $new_learner = $pdo->prepare('INSERT INTO learners (full_name,email,class_name) VALUES(:full_name,:email,:class_name);');
+        $new_learner->execute([
+            ':full_name'=>$full_name,
+            ':email'=>$email,
+            ':class_name'=>$class_name
+        ]);
+        header('Location: index.php?success=1');
+        exit;
+    }
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -11,7 +27,7 @@
 <header class="topbar">
     <div class="topbar-inner">
         <a class="brand" href="../index.html">Veille<span>Hub</span></a>
-        <nav class="nav">
+        <nav class="nav">Made
             <a href="../index.html">Statistiques</a>
             <a href="../sujets/index.html">Sujets</a>
             <a href="../apprenants/index.html">Apprenants</a>
@@ -39,7 +55,7 @@
 
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
+    <form class="form" method="POST" action="" novalidate>
         <div class="form-row">
             <div>
                 <label for="nom">Nom</label>
