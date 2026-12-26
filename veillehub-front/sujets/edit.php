@@ -109,7 +109,7 @@
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer les modifications</button>
-            <a class="btn btn-light" href="../sujets/index.html">Annuler</a>
+            <a class="btn btn-light" href="../sujets/index.php">Annuler</a>
         </div>
     </form>
 </section>

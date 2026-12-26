@@ -37,7 +37,7 @@
 <!-- Message de succès -->
 <div class="alert alert-success">L'apprenant a bien été enregistré.</div>
 
-<!-- Tableau des apprenants -->
+<!-- Tableau des apprenants -->o
 <section class="card table-wrap">
     <table>
         <thead>

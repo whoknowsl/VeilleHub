@@ -1,3 +1,21 @@
+<?php
+    require __DIR__ .  '/../../config/database.php';
+
+    if($_SERVER['REQUEST_METHOD'] == "POST"){
+        $learner_id = $_POST['apprenant_id'];
+        $subject_id = $_POST['sujet_id'];
+        $date_created = $_POST['date_presentation'];
+        $newlearner = $pdo->prepare('INSERT INTO presentations(learner_id,subject_id,presentation_date) VALUES(:learner_id,:subject_id,:presentation_date);');
+        $newlearner->execute([
+            ':learner_id' => $learner_id,
+            ':subject_id' => $subject_id,
+            ':presentation_date'=> $date_created
+            ]);
+        header('Location: index.php?success=1');
+        exit;
+    }    
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -26,7 +44,7 @@
         <h1>Planifier une présentation</h1>
         <p class="subtitle">Choisir un apprenant, un sujet et une date.</p>
     </div>
-    <a class="btn btn-light" href="../presentations/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../presentations/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
@@ -37,7 +55,7 @@
     </ul>
 </div>
 
-<!-- Formulaire -->
+<!-- Formulaire --> 
 <section class="card">
     <form class="form" method="post" action="" novalidate>
         <div class="form-row">

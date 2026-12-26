@@ -1,11 +1,15 @@
 <?php
 require __DIR__ . '/../config/database.php';
-
+ $diffcultiy = array(1=>'Facil',2=>'Mediume',3=>'Harde');
 $nbLearners = $pdo->query('SELECT COUNT(*) FROM learners')->fetchColumn();
 $nbSujet = $pdo->query('SELECT COUNT(*) FROM subjects')->fetchColumn();
 $nbPresentation = $pdo->query('SELECT COUNT(*) FROM presentations')->fetchColumn();
 $nbAvgGrade = $pdo->query('SELECT AVG(grade) FROM presentations')->fetchColumn();
-$noteMoyeenParSujet = $pdo ->query('SELECT s.title , ROUND(AVG(p.grade),1) AS avg_grade FROM subjects AS s JOIN presentations AS p ON p.subject_id = s.id GROUP BY s.title ORDER BY avg_grade DESC LIMIT 3;')->fetchColumn();
+$noteMoyeenParSujet = $pdo ->query('SELECT s.title , ROUND(AVG(p.grade),1) AS avg_grade FROM subjects AS s JOIN presentations AS p ON p.subject_id = s.id GROUP BY s.title ORDER BY avg_grade DESC LIMIT 3')->fetchAll();
+$topLearners = $pdo->query(' select l.full_name , p.grade from learners as l join presentations as p on l.id = p.learner_id order by p.grade desc limit 3')->fetchAll();
+$presntations_by_category = $pdo->query(' select category, COUNT(category) as num_category from subjects group by category order by num_category desc limit 4')->fetchAll();
+$sujet_not_presented = $pdo->query('select s.title , s.difficulty, p.subject_id from presentations as p right join subjects as s on s.id  = p.subject_id where subject_id  is null ')->fetchAll();
+$learner_have_no_presentation = $pdo->query(' select l.id , l.full_name , p.learner_id from learners as l left join presentations as p on l.id = p.learner_id where learner_id is null')->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -64,43 +68,46 @@ $noteMoyeenParSujet = $pdo ->query('SELECT s.title , ROUND(AVG(p.grade),1) AS av
         <h2>Note moyenne par sujet</h2>
        
         <ul class="list">
-            <li><span>Docker pour les débutants</span><strong>16.5</strong></li>
-            <li><span>Les jointures SQL</span><strong>15.0</strong></li>
-            <li><span>Git : les branches</span><strong>13.8</strong></li>
+            <?php foreach($noteMoyeenParSujet as $nms):?>
+            <li><span><?=$nms['title']?></span><strong><?=$nms['avg_grade']?></strong></li>
+            <?php endforeach;?>
         </ul>
     </section>
     <section class="card">
         <h2>Top 3 des apprenants</h2>
         <ul class="list">
-            <li><span>1. Salma Idrissi</span><strong>17.5</strong></li>
-            <li><span>2. Yassine Amrani</span><strong>16.0</strong></li>
-            <li><span>3. Hiba Ouali</span><strong>15.5</strong></li>
+            <?php foreach($topLearners as $learner):?>
+                <li><span><?= $learner['full_name']?></span><strong><?=$learner['grade']?></strong></li>
+            <?php endforeach ;?>
         </ul>
     </section>
 
     <section class="card">
         <h2>Présentations par catégorie</h2>
         <ul class="list">
-            <li><span>Backend</span><strong>9</strong></li>
-            <li><span>Base de données</span><strong>7</strong></li>
-            <li><span>Outils</span><strong>5</strong></li>
-            <li><span>Frontend</span><strong>4</strong></li>
+            <?php foreach($presntations_by_category as $pbc):?>
+            <li><span><?= $pbc['category']?></span><strong><?= $pbc['num_category']?></strong></li>
+            <?php endforeach;?>
         </ul>
     </section>
 
     <section class="card">
         <h2>Sujets jamais présentés</h2>
         <ul class="list">
-            <li><span>TypeScript : les bases</span><span class="badge badge-amber">Moyen</span></li>
-            <li><span>Accessibilité web</span><span class="badge badge-green">Facile</span></li>
+            <?php foreach($sujet_not_presented as $snp):?>
+            <li><span><?= $snp['title']?></span><span class="badge badge-amber"><?=$diffcultiy[$snp['difficulty']]?></span></li>
+            <?php endforeach;?>
         </ul>
     </section>
 
     <section class="card">
         <h2>Apprenants sans présentation</h2>
         <ul class="list">
-            <li><span>Anas Bennani</span><span class="badge badge-red">0 présentation</span></li>
+            <?php foreach($learner_have_no_presentation as $lhnp): ?>
+            <li><span><?= $lhnp['full_name']?></span><span class="badge badge-red">0 présentation</span></li>
+               <?php endforeach;?> 
         </ul>
+
     </section>
 </div>
 

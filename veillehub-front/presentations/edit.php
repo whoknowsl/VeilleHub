@@ -1,3 +1,27 @@
+<?php
+    require __DIR__ . '/../../config/database.php';
+    $id = $_GET['id'];
+    if($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    $grade = $_POST['note'];
+    $feedback = $_POST['feedback'];
+
+    $presentation = $pdo->prepare('UPDATE presentations  SET grade = :grade , feedback = :feedback WHERE id = :id');
+    $presentation->execute([
+        ':grade'=>$grade,
+        ':feedback'=>$feedback,
+        ':id'=>$id
+        ]);
+
+        header('Location: index.php?success=1');
+        exit;
+        };
+
+    $learner_subject = $pdo->prepare('select p.* ,l.full_name,s.title from presentations AS p join learners as l ON l.id = p.learner_id join subjects as s on s.id = p.subject_id WHERE p.id = :id;');
+    $learner_subject->execute([':id' => $id]);
+    $l = $learner_subject->fetch();
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,12 +34,12 @@
 <!-- Barre de navigation -->
 <header class="topbar">
     <div class="topbar-inner">
-        <a class="brand" href="../index.html">Veille<span>Hub</span></a>
+        <a class="brand" href="../index.php">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="../index.html">Statistiques</a>
-            <a href="../sujets/index.html">Sujets</a>
-            <a href="../apprenants/index.html">Apprenants</a>
-            <a href="../presentations/index.html">Présentations</a>
+            <a href="../index.php">Statistiques</a>
+            <a href="../sujets/index.php">Sujets</a>
+            <a href="../apprenants/index.php">Apprenants</a>
+            <a href="../presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -26,7 +50,7 @@
         <h1>Noter une présentation</h1>
         <p class="subtitle">Saisir la note sur 20 et un feedback pour l'apprenant.</p>
     </div>
-    <a class="btn btn-light" href="../presentations/index.html">← Retour à la liste</a>
+    <a class="btn btn-light" href="../presentations/index.php">← Retour à la liste</a>
 </div>
 
 <!-- Message d'erreur -->
@@ -39,23 +63,23 @@
 
 <!-- Formulaire -->
 <section class="card">
-    <form class="form" method="post" action="" novalidate>
-        <input type="hidden" name="id" value="2">
+    <form class="form" method="POST" action="" novalidate>
+        <input type="hidden" name="id" value="<?= $id?>">
 
         <div class="form-row">
             <div>
                 <label>Apprenant</label>
-                <div class="readonly">Yassine Amrani</div>
+                <div class="readonly"><?= $l['full_name']?></div>
             </div>
             <div>
                 <label>Sujet</label>
-                <div class="readonly">Les jointures SQL</div>
+                <div class="readonly"><?= $l['title']?></div>
             </div>
         </div>
 
         <div>
             <label>Date</label>
-            <div class="readonly">22/12/2026</div>
+            <div class="readonly"><?=$l['presentation_date'] ?></div>
         </div>
 
         <div>
@@ -70,7 +94,7 @@
 
         <div class="form-actions">
             <button class="btn" type="submit">Enregistrer la note</button>
-            <a class="btn btn-light" href="../presentations/index.html">Annuler</a>
+            <a class="btn btn-light" href="../presentations/index.php">Annuler</a>
         </div>
     </form>
 </section>
