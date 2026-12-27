@@ -35,9 +35,10 @@
 </div>
 
 <!-- Message de succès -->
+<?php if (isset($_GET['success']) && $_GET['success'] == '1') :?>
 <div class="alert alert-success">L'apprenant a bien été enregistré.</div>
-
-<!-- Tableau des apprenants -->o
+<?php endif; ?>
+<!-- Tableau des apprenants -->
 <section class="card table-wrap">
     <table>
         <thead>

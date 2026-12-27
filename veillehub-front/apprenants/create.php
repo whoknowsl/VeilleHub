@@ -1,18 +1,37 @@
 <?php
     require __DIR__ . " /../../config/database.php";
-    if($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $full_name = $_POST['nom'] . $_POST['prenom'];
-        $email = $_POST['email'];
-        $class_name = $_POST['classe'];
-        $new_learner = $pdo->prepare('INSERT INTO learners (full_name,email,class_name) VALUES(:full_name,:email,:class_name);');
-        $new_learner->execute([
-            ':full_name'=>$full_name,
-            ':email'=>$email,
-            ':class_name'=>$class_name
-        ]);
-        header('Location: index.php?success=1');
-        exit;
+    $errors = [];
+     
+        if($_SERVER['REQUEST_METHOD'] == 'POST') {
+         $full_name = $_POST['nom'] . $_POST['prenom'];
+            $email = $_POST['email'];
+            $class_name = $_POST['classe'];
+        
+    if ($nom === '' || $prenom === '') {
+        $errors[] = 'Le nom et le prénom sont obligatoires.';
     }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "L'adresse email n'est pas valide.";
+    }
+ if (empty($errors)) {
+    try{
+            $new_learner = $pdo->prepare('INSERT INTO learners (full_name,email,class_name) VALUES(:full_name,:email,:class_name);');
+            $new_learner->execute([
+                ':full_name'=>$full_name,
+                ':email'=>$email,
+                ':class_name'=>$class_name
+            ]);
+            header('Location: index.php?success=1');
+            exit;
+            }catch(PDOException $e){
+             if($e->errorInfo[1] == 1062){
+                $errors[] = 'ette adresse email est déjà utilisée.';
+             } else{
+                  $errors[] = "Une erreur est survenue, l'apprenant n'a pas été enregistré.";
+            }
+             
+            }
+        }}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -46,12 +65,16 @@
 </div>
 
 <!-- Message d'erreur -->
+ <?php if(!empty($errors)): ?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>L'adresse email n'est pas valide.</li>
+        <?php foreach($errors as $error):?>
+        <li><?=  htmlspecialchars($error)?></li>
+        <?php endforeach; ?>
     </ul>
 </div>
+<?php endif;?>
 
 <!-- Formulaire -->
 <section class="card">
