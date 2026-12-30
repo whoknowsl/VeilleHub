@@ -1,5 +1,6 @@
 <?php
     require __DIR__ . "/../../config/database.php";
+    $pdo = (new Database())->connecter();
      $id = $_GET['id'];
     if($_SERVER['REQUEST_METHOD'] == 'POST') {
         $full_name = $_POST['nom']. $_POST['prenom'];

@@ -1,6 +1,6 @@
 <?php
     require __DIR__ . '/../../config/database.php';
-
+$pdo = (new Database())->connecter();
     $presentations = $pdo->query('select p.* ,l.full_name,s.title from presentations AS p join learners as l ON l.id = p.learner_id join subjects as s on s.id = p.subject_id order by p.presentation_date;')->fetchAll();
 ?>
 

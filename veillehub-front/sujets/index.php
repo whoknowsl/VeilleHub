@@ -1,5 +1,6 @@
 <?php
  require __DIR__ .'/../../config/database.php';
+ $pdo = (new Database())->connecter();
  $subjects = $pdo->query('select subjects.* , t.full_name from subjects left join trainers AS t ON subjects.trainer_id = t.id')->fetchAll();
  $diffcultiy = array(1=>'Facil',2=>'Mediume',3=>'Harde');
 ?>

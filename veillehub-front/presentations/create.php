@@ -1,6 +1,6 @@
 <?php
     require __DIR__ .  '/../../config/database.php';
-
+$pdo = (new Database())->connecter();
     if($_SERVER['REQUEST_METHOD'] == "POST"){
         $learner_id = $_POST['apprenant_id'];
         $subject_id = $_POST['sujet_id'];

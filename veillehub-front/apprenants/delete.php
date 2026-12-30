@@ -1,6 +1,6 @@
 <?php
    require __DIR__ . '/../../config/database.php';
-   
+   $pdo = (new Database())->connecter();
 if($_SERVER['REQUEST_METHOD'] =='POST'){    
      $id = $_POST['id'];
         $stmt = $pdo->prepare('DELETE FROM learners WHERE id = :id');

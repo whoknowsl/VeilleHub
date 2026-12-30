@@ -1,6 +1,6 @@
 <?php
       require __DIR__ . '/../../config/database.php';
-
+$pdo = (new Database())->connecter();
       $learners = $pdo->query('SELECT * FROM learners');
 ?>
 <!DOCTYPE html>

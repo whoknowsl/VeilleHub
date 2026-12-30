@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/../config/database.php';
+$pdo = (new Database())->connecter();
  $diffcultiy = array(1=>'Facil',2=>'Mediume',3=>'Harde');
 $nbLearners = $pdo->query('SELECT COUNT(*) FROM learners')->fetchColumn();
 $nbSujet = $pdo->query('SELECT COUNT(*) FROM subjects')->fetchColumn();
@@ -54,7 +55,7 @@ $learner_have_no_presentation = $pdo->query(' select l.id , l.full_name , p.lear
     <div class="kpi">
         <div class="kpi-value"><?= $nbPresentation?></div>
         <div class="kpi-label">Présentations</div>
-    </div>htmlspecialchars
+    </div>
     <div class="kpi">
         <div class="kpi-value"><?=number_format($nbAvgGrade,2)?></div>
         <div class="kpi-label">Note moyenne / 20</div>
