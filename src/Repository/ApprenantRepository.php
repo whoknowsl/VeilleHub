@@ -14,11 +14,6 @@
             }
             return $learners;
         }
+        public function create()
     }
-
-    $array = new LearnerRepository();
-    $learners = $array->findAll();
-    echo '<pre>';
-print_r($learners);
-echo '</pre>'
     ?>
